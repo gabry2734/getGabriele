@@ -33,17 +33,17 @@ export default function BlogCard({
     <motion.div variants={cardVariants}>
       <Link
         href={`/${lang}/blog/${slug}`}
-        className="group relative block rounded-lg border border-zinc-800 bg-zinc-900/50 p-6 transition-all duration-300 hover:scale-[1.02] hover:border-zinc-600 hover:bg-zinc-800/50 hover:shadow-[0_0_30px_-5px_rgba(255,255,255,0.08)] active:scale-[0.98]"
+        className="group relative block rounded-lg border border-zinc-200 bg-white p-6 transition-all duration-300 hover:scale-[1.02] hover:border-zinc-300 hover:shadow-[0_0_30px_-5px_rgba(0,0,0,0.08)] active:scale-[0.98]"
       >
-        <time className="text-sm text-zinc-500">{date}</time>
-        <h2 className="mt-1 text-xl font-semibold text-zinc-100 transition-colors group-hover:text-white">
+        <time className="text-sm text-zinc-400">{date}</time>
+        <h2 className="mt-1 text-xl font-semibold text-[#454545] transition-colors group-hover:text-black">
           {title}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+        <p className="mt-2 text-sm leading-relaxed text-zinc-500">
           {description}
         </p>
         <motion.span
-          className="mt-3 inline-block text-sm font-medium text-zinc-400 transition-colors group-hover:text-zinc-200"
+          className="mt-3 inline-block text-sm font-medium text-[#636363] transition-colors group-hover:text-black"
           whileHover={{ x: 4 }}
           transition={{ duration: 0.2 }}
         >

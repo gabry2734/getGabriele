@@ -17,10 +17,10 @@ type Props = {
 export default function BlogSection({ lang, posts, dict }: Props) {
 
   return (
-    <section className="border-t border-zinc-800 px-6 py-24">
+    <section className="bg-[#EFEFEF] sm:pl-14 sm:pr-10 pl-8 pr-6 pt-24 pb-28">
       <div className="mx-auto max-w-3xl">
         <SlideUp delay={0.1}>
-          <h2 className="mb-10 text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
+          <h2 className="mb-10 text-xs font-medium uppercase tracking-[0.2em] text-[#636363]">
             {dict.blog.title}
           </h2>
         </SlideUp>
@@ -39,7 +39,7 @@ export default function BlogSection({ lang, posts, dict }: Props) {
         <SlideUp delay={0.2}>
           <Link
             href={`/${lang}/blog`}
-            className="group mt-8 inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-zinc-300"
+            className="group mt-8 inline-flex items-center gap-2 text-sm text-[#636363] transition-colors hover:text-black"
           >
             {dict.blog.title}
             <span className="transition-transform duration-300 group-hover:translate-x-1">

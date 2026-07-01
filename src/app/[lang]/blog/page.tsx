@@ -19,11 +19,11 @@ export default async function BlogPage({
   const posts = getPosts(lang);
 
   return (
-    <div className="mx-auto max-w-3xl px-6 pt-28 pb-20">
+    <div className="min-h-screen bg-white mx-auto max-w-3xl sm:pl-14 sm:pr-10 pl-8 pr-6 pt-24 pb-28">
       <SlideUp delay={0.1}>
         <Link
           href={`/${lang}`}
-          className="mb-8 inline-block text-sm text-zinc-500 transition-colors hover:text-zinc-300"
+          className="mb-8 inline-block text-sm text-[#636363] transition-colors hover:text-black"
         >
           ← {dict.blog.backHome}
         </Link>
@@ -32,12 +32,12 @@ export default async function BlogPage({
       <AnimatedText
         text={dict.blog.title}
         as="h1"
-        className="mb-12 text-4xl font-bold tracking-tight text-white"
+        className="mb-12 text-4xl font-bold tracking-tight text-[#454545]"
       />
 
       {posts.length === 0 ? (
         <SlideUp>
-          <p className="text-zinc-500">No posts yet.</p>
+          <p className="text-zinc-400">No posts yet.</p>
         </SlideUp>
       ) : (
         <StaggerContainer className="space-y-5">

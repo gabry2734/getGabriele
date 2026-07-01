@@ -31,11 +31,11 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   return (
-    <div className="mx-auto max-w-3xl px-6 pt-28 pb-20">
+    <div className="min-h-screen bg-white mx-auto max-w-3xl sm:pl-14 sm:pr-10 pl-8 pr-6 pt-24 pb-28">
       <SlideUp delay={0.1}>
         <Link
           href={`/${lang}/blog`}
-          className="mb-8 inline-block text-sm text-zinc-500 transition-colors hover:text-zinc-300"
+          className="mb-8 inline-block text-sm text-[#636363] transition-colors hover:text-black"
         >
           ← {dict.blog.backToBlog}
         </Link>
@@ -43,17 +43,17 @@ export default async function BlogPostPage({
 
       <header className="mb-12">
         <SlideUp delay={0.2}>
-          <time className="text-sm text-zinc-500">{post.date}</time>
+          <time className="text-sm text-zinc-400">{post.date}</time>
         </SlideUp>
 
         <AnimatedText
           text={post.title}
           as="h1"
-          className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+          className="mt-3 text-3xl font-bold tracking-tight text-[#454545] sm:text-4xl"
         />
 
         <SlideUp delay={0.5}>
-          <p className="mt-4 text-lg leading-relaxed text-zinc-400">
+          <p className="mt-4 text-lg leading-relaxed text-zinc-500">
             {post.description}
           </p>
         </SlideUp>
@@ -61,7 +61,7 @@ export default async function BlogPostPage({
 
       <SlideUp delay={0.6}>
         <div
-          className="prose prose-invert max-w-none prose-headings:font-semibold prose-a:text-zinc-300 prose-a:no-underline hover:prose-a:text-white prose-strong:text-zinc-200 prose-code:text-zinc-300"
+          className="prose max-w-none prose-headings:font-semibold prose-headings:text-[#454545] prose-p:text-zinc-600 prose-a:text-[#636363] prose-a:no-underline hover:prose-a:text-black prose-strong:text-[#454545] prose-code:text-[#636363]"
           dangerouslySetInnerHTML={{ __html: post.content }}
         />
       </SlideUp>

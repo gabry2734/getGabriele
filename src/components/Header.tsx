@@ -4,21 +4,35 @@ import Link from "next/link";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import { motion } from "framer-motion";
+import { useState, useRef, useEffect } from "react";
 
 const locales = ["it", "en"];
 
 export default function Header() {
   const params = useParams();
   const lang = (params?.lang as string) || "it";
+  const [visible, setVisible] = useState(true);
+  const lastScroll = useRef(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const cur = window.scrollY;
+      setVisible(cur < lastScroll.current || cur < 10);
+      lastScroll.current = cur;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <motion.header
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.25, 0.1, 0, 1] as const }}
-      className="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-lg"
+      initial={false}
+      animate={{ y: visible ? 0 : -120 }}
+      transition={{ duration: 0.3, ease: "easeInOut" }}
+      className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-lg"
     >
-      <nav className="flex items-center justify-between px-6 py-4 sm:px-10 lg:px-16">
+      <nav className="flex items-center justify-between px-10 pt-8 pb-4 sm:px-14 lg:px-20">
         <Link
           href={`/${lang}`}
           className="flex items-center gap-3 font-heading text-xl font-semibold tracking-tight text-zinc-100"
@@ -42,6 +56,14 @@ export default function Header() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="flex items-center gap-6 text-sm"
         >
+          <a
+            href="/cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative text-zinc-400 after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-zinc-100 after:transition-all after:duration-300 hover:text-zinc-100 hover:after:w-full"
+          >
+            CV
+          </a>
           <Link
             href={`/${lang}/blog`}
             className="relative text-zinc-400 after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-zinc-100 after:transition-all after:duration-300 hover:text-zinc-100 hover:after:w-full"

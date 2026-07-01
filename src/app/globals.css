@@ -2,7 +2,7 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #0a0a0a;
+  --background: #000000;
   --foreground: #e5e5e5;
 }
 
@@ -11,6 +11,7 @@
   --color-foreground: var(--foreground);
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
+  --font-description: var(--font-description);
 }
 
 body {
@@ -43,4 +44,183 @@ body::after {
 
 a, button, [role="button"], label, summary, select, input[type="submit"] {
   cursor: pointer;
+}
+
+/* Phone mockup */
+.phone-mockup {
+  position: relative;
+  width: 300px;
+  flex-shrink: 0;
+  padding: 14px;
+  padding-bottom: 12px;
+  background: #1c1c1c;
+  border-radius: 42px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    0 8px 32px rgba(0, 0, 0, 0.06),
+    0 24px 80px rgba(0, 0, 0, 0.05);
+}
+
+.phone-mockup::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  background: #1c1c1c;
+  border-radius: 0 0 42px 42px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.phone-screen {
+  background: #011232;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 16px;
+  background: #1c1c1c;
+  border-radius: 0 0 14px 14px;
+  z-index: 10;
+}
+
+/* Browser mockup */
+.browser-mockup {
+  position: relative;
+  width: 500px;
+  max-width: 90vw;
+  flex-shrink: 0;
+  background: #1c1c1c;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    0 8px 32px rgba(0, 0, 0, 0.06),
+    0 24px 80px rgba(0, 0, 0, 0.05);
+}
+
+.browser-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #2a2a2a;
+}
+
+.browser-dots {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.browser-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.browser-url {
+  flex: 1;
+  background: #1c1c1c;
+  border-radius: 6px;
+  padding: 5px 12px;
+  text-align: center;
+}
+
+.browser-screen {
+  background: #011232;
+}
+
+/* Desktop mockup */
+.desktop-mockup {
+  position: relative;
+  width: 560px;
+  max-width: 90vw;
+  flex-shrink: 0;
+  background: #1c1c1c;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    0 8px 32px rgba(0, 0, 0, 0.06),
+    0 24px 80px rgba(0, 0, 0, 0.05);
+}
+
+.desktop-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #2a2a2a;
+}
+
+.desktop-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.desktop-screen {
+  background: #011232;
+}
+
+/* Plain mockup (no frame) */
+.plain-mockup {
+  width: 560px;
+  max-width: 90vw;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    0 8px 32px rgba(0, 0, 0, 0.06),
+    0 24px 80px rgba(0, 0, 0, 0.05);
+}
+
+/* Fade-in on project change */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+
+.bio-bg {
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(99,99,99,0.04) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(99,99,99,0.035) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.5) 0%, transparent 70%),
+    linear-gradient(175deg, #ffffff 0%, #fafafa 40%, #f7f7f7 100%);
+  position: relative;
+}
+
+.bio-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(0,0,0,0.025) 1px, transparent 0);
+  background-size: 32px 32px;
 }
