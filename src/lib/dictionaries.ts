@@ -26,6 +26,8 @@ type Dict = {
   };
   projects: {
     title: string;
+    descriptions: Record<string, string>;
+    openProject: string;
   };
 };
 
@@ -49,6 +51,13 @@ const dicts: Record<Locale, Dict> = {
     },
     projects: {
       title: "Progetti",
+      descriptions: {
+        "project-1":
+          "Obiettivo: mettere in contatto chi lavora in un ente pubblico (Ministeri, Agenzie, ASL, Enti Locali, Scuola, INPS, INAIL) e cerca uno scambio di sede con un collega compatibile per posizione geografica, profilo professionale e ruolo. Può essere utile per chi vuole avvicinarsi a casa, cambiare città o regione, o semplicemente migliorare la qualità della vita. L'applicazione web permette di registrarsi, creare un profilo, cercare colleghi compatibili e inviare richieste di scambio. Gli utenti possono anche visualizzare le richieste ricevute e accettare o rifiutare gli scambi proposti.\n\nL'applicazione ha anche un secondo fine, può diventare anche un social per coloro che lavorano nella pubblica amministrazione o per chi vuole entrare in questo campo.",
+        "project-2":
+          "Progetto creato per comprendere lo sviluppo di un'applicazione android nativa con java. L'applicazione è una calcolatrice con funzioni di base. L'interfaccia utente è semplice e intuitiva. L'applicazione è stata sviluppata utilizzando Android Studio, il linguaggio di programmazione Java e il linguaggio di markup XML.",
+      },
+      openProject: "Apri progetto",
     },
   },
   en: {
@@ -70,6 +79,13 @@ const dicts: Record<Locale, Dict> = {
     },
     projects: {
       title: "Projects",
+      descriptions: {
+        "project-1":
+          "Goal: connect public sector employees (Ministries, Agencies, ASL, Local Authorities, Schools, INPS, INAIL) looking for a workplace exchange with a compatible colleague based on location, professional profile, and role. Useful for those wanting to move closer to home, change cities or regions, or simply improve their quality of life. The web app allows users to register, create a profile, search for compatible colleagues, and send exchange requests. Users can also view received requests and accept or decline proposed exchanges.\n\nThe app has a secondary goal: it can become a social network for those working in public administration or looking to enter the field.",
+        "project-2":
+          "Project created to understand native Android app development with Java. The app is a calculator with basic functions. The user interface is simple and intuitive. The app was developed using Android Studio, Java programming language, and XML markup language.",
+      },
+      openProject: "Open project",
     },
   },
 };

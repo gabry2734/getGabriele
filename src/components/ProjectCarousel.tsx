@@ -7,12 +7,16 @@ type Props = {
   images: string[];
   title: string;
   isActive: boolean;
+  imageFit?: "cover" | "contain";
+  imageScale?: number;
 };
 
 export default function ProjectCarousel({
   images,
   title,
   isActive,
+  imageFit,
+  imageScale,
 }: Props) {
   const [current, setCurrent] = useState(0);
 
@@ -39,21 +43,27 @@ export default function ProjectCarousel({
               src={images[current]}
               alt={`${title} ${current + 1}`}
               className="block w-full h-auto"
+              style={{
+                objectFit: imageFit,
+                ...(imageScale ? { transform: `scale(${imageScale})` } : {}),
+              }}
             />
           </motion.div>
         </AnimatePresence>
       </div>
 
-      <div className="mt-3 flex items-center justify-center gap-2">
-        {images.map((_, i) => (
-          <span
-            key={i}
-            className={`h-1.5 rounded-full transition-all ${
-              i === current ? "w-6 bg-zinc-400" : "w-1.5 bg-zinc-700"
-            }`}
-          />
-        ))}
-      </div>
+      {images.length > 1 && (
+        <div className="mt-3 flex items-center justify-center gap-2">
+          {images.map((_, i) => (
+            <span
+              key={i}
+              className={`h-1.5 rounded-full transition-all ${
+                i === current ? "w-6 bg-zinc-400" : "w-1.5 bg-zinc-700"
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

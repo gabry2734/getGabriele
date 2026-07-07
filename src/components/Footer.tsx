@@ -18,12 +18,13 @@ export default function Footer() {
       className="bg-black pt-10 pb-12 sm:px-10 px-6 text-center"
     >
       <div className="mx-auto max-w-5xl">
-        <div className="flex flex-col items-center gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col items-center gap-4 md:grid md:grid-cols-3 md:items-center">
           <motion.div
             initial={{ opacity: 0, x: -15 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}
+            className="md:text-left"
           >
             <Link
               href={`/${lang}`}
@@ -34,6 +35,12 @@ export default function Footer() {
               </span>
               <span>GABRIELE BIANCO</span>
             </Link>
+            <a
+              href="mailto:gabrielebianco@getgabriele.it"
+              className="mt-1 block text-sm text-zinc-400 underline underline-offset-2 transition-colors hover:text-zinc-200"
+            >
+              gabrielebianco@getgabriele.it
+            </a>
           </motion.div>
 
           <motion.div
@@ -41,6 +48,7 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
+            className="md:justify-self-center"
           >
             <SocialLinks />
           </motion.div>
@@ -50,7 +58,7 @@ export default function Footer() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.45 }}
-            className="text-sm text-zinc-500"
+            className="text-sm text-zinc-500 md:text-right"
           >
             Design by{" "}
             <Link

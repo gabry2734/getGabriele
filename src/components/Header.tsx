@@ -57,6 +57,14 @@ export default function Header() {
           className="flex items-center gap-6 text-sm"
         >
           <a
+            href="https://www.credly.com/users/gabriele-bianco"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative text-zinc-400 after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-zinc-100 after:transition-all after:duration-300 hover:text-zinc-100 hover:after:w-full"
+          >
+            Credly
+          </a>
+          <a
             href="/cv.pdf"
             target="_blank"
             rel="noopener noreferrer"
@@ -64,12 +72,14 @@ export default function Header() {
           >
             CV
           </a>
+          {/* Blog link commented out
           <Link
             href={`/${lang}/blog`}
             className="relative text-zinc-400 after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-zinc-100 after:transition-all after:duration-300 hover:text-zinc-100 hover:after:w-full"
           >
             Blog
           </Link>
+          */}
 
           <div className="flex gap-1.5">
             {locales.map((l) => (
