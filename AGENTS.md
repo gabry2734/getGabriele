@@ -4,7 +4,7 @@
 
 - **Next.js 16** (App Router, static export `output: 'export'`)
 - **React 19**, TypeScript, Tailwind CSS v4, Framer Motion
-- Deploy: **GitHub Pages** (`basePath: '/getGabriele'`, `trailingSlash: true`)
+- Deploy: **Aruba** (root domain, `trailingSlash: true`)
 
 ## Comandi
 

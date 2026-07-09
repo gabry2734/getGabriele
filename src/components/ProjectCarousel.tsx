@@ -30,7 +30,7 @@ export default function ProjectCarousel({
 
   return (
     <div>
-      <div>
+      <div className="relative overflow-hidden" style={{ aspectRatio: imageFit === "contain" ? "auto" : "9/19" }}>
         <AnimatePresence mode="wait">
           <motion.div
             key={current}
@@ -38,13 +38,14 @@ export default function ProjectCarousel({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1.5, ease: [0.76, 0, 0.24, 1] }}
+            className="absolute inset-0"
           >
             <img
               src={images[current]}
               alt={`${title} ${current + 1}`}
-              className="block w-full h-auto"
+              className="block w-full h-full"
               style={{
-                objectFit: imageFit,
+                objectFit: imageFit ?? "cover",
                 ...(imageScale ? { transform: `scale(${imageScale})` } : {}),
               }}
             />
