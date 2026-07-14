@@ -5,10 +5,12 @@ import Image from "next/image";
 import { useParams } from "next/navigation";
 import { motion } from "framer-motion";
 import SocialLinks from "@/components/SocialLinks";
+import { getDictionary } from "@/lib/dictionaries";
 
 export default function Footer() {
   const params = useParams();
   const lang = (params?.lang as string) || "it";
+  const dict = getDictionary(lang === "en" ? "en" : "it");
 
   return (
     <motion.footer
@@ -31,7 +33,7 @@ export default function Footer() {
               className="inline-flex items-center gap-3 font-heading text-xl font-semibold tracking-tight text-zinc-100"
             >
               <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-zinc-800">
-                <Image src="/logo.svg" alt="" width={28} height={28} className="h-full w-full object-cover" />
+                <Image src="/logo.svg" alt="Gabriele Bianco" width={28} height={28} className="h-full w-full object-cover" />
               </span>
               <span>GABRIELE BIANCO</span>
             </Link>
@@ -50,7 +52,7 @@ export default function Footer() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="md:justify-self-center"
           >
-            <SocialLinks />
+            <SocialLinks label={dict.social.follow} />
           </motion.div>
 
           <motion.p

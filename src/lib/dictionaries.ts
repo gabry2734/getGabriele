@@ -9,16 +9,24 @@ type Dict = {
     home: string;
     blog: string;
   };
+  social: {
+    follow: string;
+  };
   home: {
     title: string;
     subtitle: string;
     readBlog: string;
+  };
+  hero: {
+    heading: string;
+    tagline: string;
   };
   blog: {
     title: string;
     readMore: string;
     backToBlog: string;
     backHome: string;
+    empty: string;
   };
   bio: {
     label: string;
@@ -34,16 +42,22 @@ type Dict = {
 const dicts: Record<Locale, Dict> = {
   it: {
     nav: { home: "Home", blog: "Blog" },
+    social: { follow: "Seguimi su:" },
     home: {
       title: "Gabriele",
       subtitle: "Benvenuto nel mio spazio personale. Scrivo di codice, idee e progetti.",
       readBlog: "Leggi il blog",
+    },
+    hero: {
+      heading: "Gabriele Bianco — Sviluppatore & Studente",
+      tagline: "La frase giusta per l'homepage non si può trovare in 5 minuti.",
     },
     blog: {
       title: "Blog",
       readMore: "Leggi →",
       backToBlog: "← Torna al blog",
       backHome: "← Home",
+      empty: "Nessun articolo ancora. Torna presto!",
     },
     bio: {
       label: "CHI SONO?",
@@ -62,16 +76,22 @@ const dicts: Record<Locale, Dict> = {
   },
   en: {
     nav: { home: "Home", blog: "Blog" },
+    social: { follow: "Follow me:" },
     home: {
       title: "Gabriele",
       subtitle: "Welcome to my personal space. I write about code, ideas, and projects.",
       readBlog: "Read the blog",
+    },
+    hero: {
+      heading: "Gabriele Bianco — Developer & Student",
+      tagline: "Good homepage copy can't be written in 5 minutes.",
     },
     blog: {
       title: "Blog",
       readMore: "Read →",
       backToBlog: "← Back to blog",
       backHome: "← Home",
+      empty: "No articles yet. Check back soon!",
     },
     bio: {
       label: "ABOUT ME",

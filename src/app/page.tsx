@@ -1,21 +1,11 @@
-import { getDictionary } from "@/lib/dictionaries";
-import { projects } from "@/data/projects";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import HeroSection from "@/app/[lang]/HeroSection";
-import BioSection from "@/app/[lang]/BioSection";
-import ProjectsSection from "@/components/ProjectsSection";
+"use client";
+
+import { useEffect } from "react";
 
 export default function RootPage() {
-  const dict = getDictionary("it");
+  useEffect(() => {
+    window.location.replace("/it/");
+  }, []);
 
-  return (
-    <>
-      <Header />
-      <HeroSection />
-      <BioSection dict={{ bio: dict.bio }} />
-      <ProjectsSection dict={dict.projects} projects={projects} />
-      <Footer />
-    </>
-  );
+  return null;
 }

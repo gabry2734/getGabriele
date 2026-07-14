@@ -17,7 +17,7 @@ export default async function HomePage({
 
   return (
     <>
-      <HeroSection />
+      <HeroSection heading={dict.hero.heading} tagline={dict.hero.tagline} />
       <BioSection dict={{ bio: dict.bio }} />
       <ProjectsSection dict={dict.projects} projects={projects} />
     </>

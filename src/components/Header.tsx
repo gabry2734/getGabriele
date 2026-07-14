@@ -44,7 +44,7 @@ export default function Header() {
             className="flex items-center gap-0.25"
           >
             <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-zinc-800">
-              <Image src="/logo.svg" alt="" width={28} height={28} className="h-full w-full object-cover" />
+              <Image src="/logo.svg" alt="Gabriele Bianco" width={28} height={28} className="h-full w-full object-cover" />
             </span>
             <span className="hidden sm:inline">ABRIELE BIANCO</span>
           </motion.span>
@@ -72,14 +72,12 @@ export default function Header() {
           >
             CV
           </a>
-          {/* Blog link commented out
           <Link
             href={`/${lang}/blog`}
             className="relative text-zinc-400 after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-zinc-100 after:transition-all after:duration-300 hover:text-zinc-100 hover:after:w-full"
           >
             Blog
           </Link>
-          */}
 
           <div className="flex gap-1.5">
             {locales.map((l) => (

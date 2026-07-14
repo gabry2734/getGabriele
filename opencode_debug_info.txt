@@ -1,0 +1,10 @@
+timestamp=2026-07-12T18:26:38.325Z level=INFO run=f878aa94 message="creating instance" directory="C:\\Users\\Francesco\\Desktop\\Gab\\Progetti\\Web\\getGabriele"
+timestamp=2026-07-12T18:26:38.326Z level=INFO run=f878aa94 message=fromDirectory directory="C:\\Users\\Francesco\\Desktop\\Gab\\Progetti\\Web\\getGabriele"
+timestamp=2026-07-12T18:26:38.525Z level=INFO run=f878aa94 message=bootstrapping directory="C:\\Users\\Francesco\\Desktop\\Gab\\Progetti\\Web\\getGabriele"
+timestamp=2026-07-12T18:26:38.530Z level=INFO run=f878aa94 message=loading path="C:\\Users\\Francesco\\.config\\opencode\\config.json"
+timestamp=2026-07-12T18:26:38.531Z level=INFO run=f878aa94 message=loading path="C:\\Users\\Francesco\\.config\\opencode\\opencode.json"
+timestamp=2026-07-12T18:26:38.531Z level=INFO run=f878aa94 message=loading path="C:\\Users\\Francesco\\.config\\opencode\\opencode.jsonc"
+timestamp=2026-07-12T18:26:38.549Z level=INFO run=f878aa94 message=loading path="C:\\Users\\Francesco\\Desktop\\Gab\\Progetti\\Web\\getGabriele\\.opencode\\opencode.json"
+timestamp=2026-07-12T18:26:38.549Z level=INFO run=f878aa94 message=loading path="C:\\Users\\Francesco\\Desktop\\Gab\\Progetti\\Web\\getGabriele\\.opencode\\opencode.jsonc"
+Error: Configuration is invalid at C:\Users\Francesco\Desktop\Gab\Progetti\Web\getGabriele\.opencode\agents\seo-visual.md
+Ôå│ Expected object | undefined, got ["Read","Bash","Write"] tools
