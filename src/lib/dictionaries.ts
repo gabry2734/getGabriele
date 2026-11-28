@@ -49,8 +49,8 @@ const dicts: Record<Locale, Dict> = {
       readBlog: "Leggi il blog",
     },
     hero: {
-      heading: "Gabriele Bianco — Sviluppatore & Studente",
-      tagline: "La frase giusta per l'homepage non si può trovare in 5 minuti.",
+      heading: "La frase giusta per l'homepage non si può trovare in 5 minuti.",
+      tagline: "",
     },
     blog: {
       title: "Blog",
