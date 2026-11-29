@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: `${siteUrl}/og-image.svg`,
+          url: `${siteUrl}/og-image.png`,
           width: 1200,
           height: 630,
           alt: "Gabriele Bianco",
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: titles[lang],
       description: descriptions[lang],
-      images: [`${siteUrl}/og-image.svg`],
+      images: [`${siteUrl}/og-image.png`],
     },
     robots: {
       index: true,

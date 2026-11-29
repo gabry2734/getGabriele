@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useParams } from "next/navigation";
 import { motion } from "framer-motion";
 import SocialLinks from "@/components/SocialLinks";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 import { getDictionary } from "@/lib/dictionaries";
 
 export default function Footer() {
@@ -81,6 +82,17 @@ export default function Footer() {
         >
           &copy; {new Date().getFullYear()} Gabriele Bianco
         </motion.p>
+        <p className="mt-2 flex justify-center gap-4 text-xs text-zinc-600">
+          <Link
+            href={`/${lang}/privacy/`}
+            className="underline underline-offset-2 transition-colors hover:text-zinc-300"
+          >
+            {lang === "en" ? "Privacy" : "Privacy e cookie"}
+          </Link>
+          <CookieSettingsButton
+            label={lang === "en" ? "Cookie settings" : "Preferenze cookie"}
+          />
+        </p>
       </div>
     </motion.footer>
   );

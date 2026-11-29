@@ -5,9 +5,10 @@ import ProjectCarousel from "./ProjectCarousel";
 type Props = {
   images: string[];
   title: string;
+  emptyLabel?: string;
 };
 
-export default function DesktopMockup({ images, title }: Props) {
+export default function DesktopMockup({ images, title, emptyLabel }: Props) {
   return (
     <div className="desktop-mockup">
       <div className="desktop-titlebar">
@@ -22,7 +23,14 @@ export default function DesktopMockup({ images, title }: Props) {
         <div className="w-14" />
       </div>
       <div className="desktop-screen">
-        <ProjectCarousel images={images} title={title} isActive={true} />
+        <ProjectCarousel
+          images={images}
+          title={title}
+          isActive={true}
+          aspectRatio="16/9"
+          imageScale={1}
+          emptyLabel={emptyLabel}
+        />
       </div>
     </div>
   );

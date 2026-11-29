@@ -34,7 +34,7 @@ export default function Header() {
     >
       <nav className="flex items-center justify-between px-10 pt-8 pb-4 sm:px-14 lg:px-20">
         <Link
-          href={`/${lang}`}
+          href={`/${lang}/`}
           className="flex items-center gap-3 font-heading text-xl font-semibold tracking-tight text-zinc-100"
         >
           <motion.span
@@ -72,20 +72,18 @@ export default function Header() {
           >
             CV
           </a>
-          {/* Blog nascosto dal menu
           <Link
-            href={`/${lang}/blog`}
+            href={`/${lang}/blog/`}
             className="relative text-zinc-400 after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-zinc-100 after:transition-all after:duration-300 hover:text-zinc-100 hover:after:w-full"
           >
             Blog
           </Link>
-          */}
 
           <div className="flex gap-1.5">
             {locales.map((l) => (
               <Link
                 key={l}
-                href={lang === l ? "#" : `/${l}`}
+                href={lang === l ? "#" : `/${l}/`}
                 className={`inline-flex h-7 w-7 items-center justify-center rounded text-xs font-medium transition-all ${
                   lang === l
                     ? "bg-zinc-100 text-zinc-900"

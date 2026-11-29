@@ -58,9 +58,9 @@ a, button, [role="button"], label, summary, select, input[type="submit"] {
   overflow: hidden;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 2px 8px rgba(0, 0, 0, 0.04),
-    0 8px 32px rgba(0, 0, 0, 0.06),
-    0 24px 80px rgba(0, 0, 0, 0.05);
+    0 2px 8px rgba(0, 0, 0, 0.12),
+    0 8px 32px rgba(0, 0, 0, 0.18),
+    0 24px 80px rgba(0, 0, 0, 0.25);
 }
 
 .phone-mockup::after {
@@ -123,9 +123,9 @@ a, button, [role="button"], label, summary, select, input[type="submit"] {
   overflow: hidden;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 2px 8px rgba(0, 0, 0, 0.04),
-    0 8px 32px rgba(0, 0, 0, 0.06),
-    0 24px 80px rgba(0, 0, 0, 0.05);
+    0 2px 8px rgba(0, 0, 0, 0.12),
+    0 8px 32px rgba(0, 0, 0, 0.18),
+    0 24px 80px rgba(0, 0, 0, 0.25);
 }
 
 .browser-titlebar {
@@ -163,17 +163,16 @@ a, button, [role="button"], label, summary, select, input[type="submit"] {
 /* Desktop mockup */
 .desktop-mockup {
   position: relative;
-  width: 560px;
-  max-width: 90vw;
+  width: 100%;
   flex-shrink: 0;
   background: #1c1c1c;
   border-radius: 12px;
   overflow: hidden;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 2px 8px rgba(0, 0, 0, 0.04),
-    0 8px 32px rgba(0, 0, 0, 0.06),
-    0 24px 80px rgba(0, 0, 0, 0.05);
+    0 2px 8px rgba(0, 0, 0, 0.12),
+    0 8px 32px rgba(0, 0, 0, 0.18),
+    0 24px 80px rgba(0, 0, 0, 0.25);
 }
 
 .desktop-titlebar {
@@ -192,7 +191,20 @@ a, button, [role="button"], label, summary, select, input[type="submit"] {
 }
 
 .desktop-screen {
-  background: #011232;
+  position: relative;
+  background: #111111;
+}
+
+/* Barra scura che copre i pallini del carosello (stessa altezza: mt-3 + h-1.5 = 18px) */
+.desktop-screen::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18px;
+  background: #111111;
+  z-index: 20;
 }
 
 /* Plain mockup (no frame) */
@@ -203,9 +215,9 @@ a, button, [role="button"], label, summary, select, input[type="submit"] {
   border-radius: 12px;
   overflow: hidden;
   box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.04),
-    0 8px 32px rgba(0, 0, 0, 0.06),
-    0 24px 80px rgba(0, 0, 0, 0.05);
+    0 2px 8px rgba(0, 0, 0, 0.12),
+    0 8px 32px rgba(0, 0, 0, 0.18),
+    0 24px 80px rgba(0, 0, 0, 0.25);
 }
 
 /* Fade-in on project change */
@@ -241,4 +253,29 @@ a, button, [role="button"], label, summary, select, input[type="submit"] {
   background-image:
     radial-gradient(circle at 1px 1px, rgba(0,0,0,0.025) 1px, transparent 0);
   background-size: 32px 32px;
+}
+
+/* Transizione morbida nero -> bianco */
+.section-fade-top::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 96px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #000 0%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bounce-soft,
+  .fade-in {
+    animation: none;
+  }
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .custom-cursor {
+    display: none;
+  }
 }
