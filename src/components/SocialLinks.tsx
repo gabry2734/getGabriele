@@ -16,9 +16,9 @@ export default function SocialLinks({ label }: Props) {
   return (
     <div>
       {label && (
-        <h5 className="mb-4 text-sm font-normal text-white">
+        <p className="mb-4 text-sm font-normal text-white">
           {label}
-        </h5>
+        </p>
       )}
       <div className="flex flex-wrap gap-4">
         {links.map((link, i) => (

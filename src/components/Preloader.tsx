@@ -8,7 +8,11 @@ export default function Preloader() {
   const [isComplete, setIsComplete] = useState(false);
 
   useEffect(() => {
-    const duration = 1800;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const t = setTimeout(() => setIsComplete(true), 0);
+      return () => clearTimeout(t);
+    }
+    const duration = 900;
     const interval = 16;
     const steps = duration / interval;
     let frame = 0;
@@ -21,7 +25,7 @@ export default function Preloader() {
 
       if (t >= 1) {
         clearInterval(timer);
-        setTimeout(() => setIsComplete(true), 400);
+        setTimeout(() => setIsComplete(true), 150);
       }
     }, interval);
 
@@ -34,7 +38,7 @@ export default function Preloader() {
         <motion.div
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-zinc-950"
           exit={{ y: "-100%" }}
-          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
         >
           <motion.svg
             viewBox="1700 800 1200 2400"

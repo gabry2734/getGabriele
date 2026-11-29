@@ -10,10 +10,10 @@ type Props = {
 
 export default function BioSection({ dict }: Props) {
   return (
-    <section className="bio-bg pt-24 pb-28 sm:px-10 px-6">
-      <div className="mx-auto max-w-5xl text-center">
+    <section className="bio-bg section-fade-top pt-24 pb-28 sm:px-10 px-6">
+      <div className="relative mx-auto max-w-5xl text-center">
         <SlideUp>
-          <span className="inline-block skew-x-[16deg] bg-[#636363] px-6 py-1 text-white">
+          <span className="inline-block skew-x-[16deg] bg-[#4a4a4a] px-6 py-1 text-white">
             <span className="inline-block -skew-x-[16deg] text-xs font-medium uppercase tracking-[0.2em]">
               {dict.bio.label}
             </span>

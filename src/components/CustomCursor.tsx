@@ -34,7 +34,7 @@ export default function CustomCursor() {
 
   return (
     <motion.div
-      className="pointer-events-none fixed top-0 left-0 z-[9999] h-6 w-6 rounded-full border border-zinc-500 mix-blend-difference"
+      className="custom-cursor pointer-events-none fixed top-0 left-0 z-[9999] h-6 w-6 rounded-full border border-zinc-500 mix-blend-difference"
       style={{ x: springX, y: springY }}
       animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.5 }}
       transition={{ duration: 0.15 }}

@@ -14,6 +14,7 @@ type Props = {
     title: string;
     descriptions: Record<string, string>;
     openProject: string;
+    comingSoon: string;
   };
   projects: Project[];
 };
@@ -25,12 +26,14 @@ export default function ProjectsSection({ dict, projects }: Props) {
   if (projects.length === 0) return null;
 
   const paragraphs = (dict.descriptions[active.slug] ?? "").split("\n\n").filter(Boolean);
+  // I siti (layout desktop) prendono tutta la larghezza, con il testo sotto.
+  const isDesktop = active.layout === "desktop";
 
   return (
     <section className="bg-white py-24 sm:px-10 px-6">
       <div className="mx-auto max-w-5xl">
         <SlideUp>
-          <h2 className="mb-14 text-center text-xs font-medium uppercase tracking-[0.2em] text-[#636363]">
+          <h2 className="mb-14 text-center text-xs font-medium uppercase tracking-[0.2em] text-[#4a4a4a]">
             {dict.title}
           </h2>
         </SlideUp>
@@ -41,7 +44,7 @@ export default function ProjectsSection({ dict, projects }: Props) {
               <button
                 key={project.slug}
                 onClick={() => setActiveSlug(project.slug)}
-                className={`flex flex-col items-center gap-3 transition-all duration-300 ease-in-out ${
+                className={`flex flex-col items-center gap-3 rounded-xl outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-zinc-800 focus-visible:ring-offset-4 ${
                   active.slug !== project.slug
                     ? "hover:-translate-y-[3px]"
                     : ""
@@ -50,8 +53,8 @@ export default function ProjectsSection({ dict, projects }: Props) {
                 <div
                   className={`relative h-14 w-14 overflow-hidden rounded-xl transition-all duration-300 ease-in-out sm:h-16 sm:w-16 ${
                     active.slug === project.slug
-                      ? "scale-110 ring-2 ring-zinc-500"
-                      : "opacity-60 grayscale hover:opacity-90"
+                      ? "scale-110 ring-2 ring-zinc-800"
+                      : "opacity-80 saturate-50 hover:opacity-100 hover:saturate-100"
                   }`}
                 >
                   <Image
@@ -65,7 +68,7 @@ export default function ProjectsSection({ dict, projects }: Props) {
                   className={`whitespace-nowrap text-xs font-medium tracking-wide transition-colors ${
                     active.slug === project.slug
                       ? "text-[#454545]"
-                      : "text-zinc-400"
+                      : "text-zinc-500"
                   }`}
                 >
                   {project.title}
@@ -75,9 +78,13 @@ export default function ProjectsSection({ dict, projects }: Props) {
           </div>
         </SlideUp>
 
-        <div className="flex flex-col items-center gap-12 lg:flex-row lg:items-start lg:gap-16">
-          {/* LEFT: Mockup per progetto */}
-          <SlideUp delay={0.1}>
+        <div
+          className={`flex flex-col items-center gap-12 ${
+            isDesktop ? "" : "lg:flex-row lg:items-start lg:gap-16"
+          }`}
+        >
+          {/* LEFT (sopra, per i desktop): Mockup per progetto */}
+          <SlideUp delay={0.1} className={isDesktop ? "w-full" : undefined}>
             {active.layout === "browser" ? (
               <BrowserMockup
                 key={active.slug}
@@ -89,6 +96,7 @@ export default function ProjectsSection({ dict, projects }: Props) {
                 key={active.slug}
                 images={active.images}
                 title={active.title}
+                emptyLabel={dict.comingSoon}
               />
             ) : active.layout === "plain" ? (
               <PlainMockup
@@ -109,7 +117,10 @@ export default function ProjectsSection({ dict, projects }: Props) {
           {/* RIGHT: text */}
           <div className="flex w-full flex-col lg:flex-1">
 
-            <div key={active.slug} className="fade-in mt-8 flex flex-col gap-4">
+            <div
+              key={active.slug}
+              className={`fade-in flex flex-col gap-4 ${isDesktop ? "" : "mt-8"}`}
+            >
               <h3 className="text-2xl font-semibold tracking-tight text-[#454545]">
                 {active.title}
               </h3>
@@ -118,7 +129,7 @@ export default function ProjectsSection({ dict, projects }: Props) {
                 {active.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full bg-zinc-100 px-4 py-1.5 text-sm font-medium text-[#636363]"
+                    className="rounded-full bg-zinc-100 px-4 py-1.5 text-sm font-medium text-[#4a4a4a]"
                   >
                     {tech}
                   </span>
@@ -126,7 +137,7 @@ export default function ProjectsSection({ dict, projects }: Props) {
               </div>
 
               {paragraphs.map((p, i) => (
-                <p key={i} className="leading-[1.6] text-[#636363]">
+                <p key={i} className="leading-[1.6] text-[#4a4a4a]">
                   {p}
                 </p>
               ))}
