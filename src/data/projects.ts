@@ -30,20 +30,8 @@ export const projects: Project[] = [
     linkLabel: "Prossimamente link agli store",
   },
   {
-    slug: "project-2",
-    title: "Calcolatrice",
-    logo: "/projects/project-2/calcolatriceLogo.svg",
-    layout: "phone",
-    images: [
-      "/projects/project-2/calcolatriceHome.webp",
-    ],
-    techStack: ["Java"],
-    link: "https://github.com/gabry2734/Calcolatrice",
-    linkLabel: "GitHub",
-  },
-  {
     slug: "project-3",
-    title: "Sito MVP",
+    title: "Sito Prototipo",
     logo: "/projects/project-3/logo.svg",
     layout: "desktop",
     // Screenshot (.webp 16:9) e registrazioni (.mp4/.webm) in public/projects/project-3/
@@ -58,6 +46,18 @@ export const projects: Project[] = [
     ],
     techStack: ["HTML", "CSS", "JavaScript", "Three.js"],
     link: "https://github.com/gabry2734/Prototipo",
+    linkLabel: "GitHub",
+  },
+  {
+    slug: "project-2",
+    title: "Calcolatrice",
+    logo: "/projects/project-2/calcolatriceLogo.svg",
+    layout: "phone",
+    images: [
+      "/projects/project-2/calcolatriceHome.webp",
+    ],
+    techStack: ["Java"],
+    link: "https://github.com/gabry2734/Calcolatrice",
     linkLabel: "GitHub",
   },
 ]
