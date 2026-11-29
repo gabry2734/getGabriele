@@ -4,6 +4,7 @@ import { projects } from "@/data/projects";
 import HeroSection from "./HeroSection";
 import BioSection from "./BioSection";
 import ProjectsSection from "@/components/ProjectsSection";
+import ServicesSection from "@/components/ServicesSection";
 
 export default async function HomePage({
   params,
@@ -20,6 +21,7 @@ export default async function HomePage({
       <HeroSection heading={dict.hero.heading} tagline={dict.hero.tagline} />
       <BioSection dict={{ bio: dict.bio }} />
       <ProjectsSection dict={dict.projects} projects={projects} />
+      <ServicesSection dict={dict.services} />
     </>
   );
 }

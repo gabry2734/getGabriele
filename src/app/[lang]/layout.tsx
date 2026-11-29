@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 
   const descriptions: Record<string, string> = {
-    it: "Benvenuto nel mio spazio personale. Scrivo di codice, idee e progetti. Scopri i miei lavori su Scambio PA, Calcolatrice e molto altro.",
-    en: "Welcome to my personal space. I write about code, ideas, and projects. Discover my work on Scambio PA, Calculator, and more.",
+    it: "Sviluppatore web: realizzo siti front-end e automazioni per aziende (email, documenti, piattaforme di calcolo). Scopri i miei progetti e richiedi un preventivo.",
+    en: "Web developer: I build front-end websites and business automations (emails, documents, calculation platforms). Explore my projects and request a quote.",
   };
 
   return {

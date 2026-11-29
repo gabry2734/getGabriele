@@ -38,6 +38,13 @@ type Dict = {
     openProject: string;
     comingSoon: string;
   };
+  services: {
+    label: string;
+    intro: string;
+    items: { title: string; text: string; examples: string[] }[];
+    cta: string;
+    mailSubject: string;
+  };
 };
 
 const dicts: Record<Locale, Dict> = {
@@ -77,6 +84,32 @@ const dicts: Record<Locale, Dict> = {
       openProject: "Apri progetto",
       comingSoon: "Screenshot in arrivo",
     },
+    services: {
+      label: "COSA POSSO FARE PER TE",
+      intro: "Realizzo siti web, strumenti e automazioni su misura.",
+      items: [
+        {
+          title: "Siti web front-end",
+          text: "Siti veloci, responsive e curati nei dettagli, con animazioni che fanno ricordare il tuo marchio. Come il prototipo con il drone 3D che trovi tra i progetti.",
+          examples: [
+            "Sito vetrina per la tua attività",
+            "Landing page per un prodotto o un servizio",
+            "Restyling di un sito esistente",
+          ],
+        },
+        {
+          title: "Automazione dei processi aziendali",
+          text: "Strumenti che fanno al posto tuo il lavoro ripetitivo, così il tuo team si concentra su quello che conta.",
+          examples: [
+            "Lettura e smistamento automatico delle email",
+            "Estrazione di dati da documenti e PDF, con archiviazione ordinata",
+            "Piccole piattaforme per automatizzare processi interni",
+          ],
+        },
+      ],
+      cta: "Maggiori informazioni",
+      mailSubject: "Maggiori informazioni",
+    },
   },
   en: {
     nav: { home: "Home", blog: "Blog" },
@@ -113,6 +146,32 @@ const dicts: Record<Locale, Dict> = {
       },
       openProject: "Open project",
       comingSoon: "Screenshots coming soon",
+    },
+    services: {
+      label: "WHAT I CAN DO FOR YOU",
+      intro: "I build custom websites, tools and automations.",
+      items: [
+        {
+          title: "Front-end websites",
+          text: "Fast, responsive, carefully crafted sites, with animations that make your brand memorable. Like the 3D drone prototype you'll find among my projects.",
+          examples: [
+            "Showcase website for your business",
+            "Landing page for a product or service",
+            "Redesign of an existing website",
+          ],
+        },
+        {
+          title: "Business process automation",
+          text: "Tools that do the repetitive work for you, so your team can focus on what matters.",
+          examples: [
+            "Automatic reading and sorting of emails",
+            "Data extraction from documents and PDFs, with tidy archiving",
+            "Small platforms to automate internal processes",
+          ],
+        },
+      ],
+      cta: "Learn more",
+      mailSubject: "More information",
     },
   },
 };
